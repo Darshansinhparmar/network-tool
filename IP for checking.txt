@@ -1,0 +1,265 @@
+google.com 
+facebook.com
+openai.com
+
+
+Reverse DNS Lookup
+
+8.8.8.8
+216.58.203.46
+1.1.1.1
+
+IP Analyzer
+
+192.168.1.1
+10.0.0.5
+169.254.0.10
+
+
+Subnet Calculator
+
+192.168.1.10/24
+10.0.0.5/16
+172.16.5.20/20
+
+
+🌐 Network Utility Tool – Project Explanation
+📌 Introduction
+
+The Network Utility Tool is a web-based application (React.js se banaya gaya) jo multiple network-related operations perform karta hai. Ye tool ek all-in-one solution hai for:
+
+DNS Lookup – Domain se IP find karna
+
+Reverse DNS Lookup – IP se Domain find karna
+
+IP Analyzer – IP ke class aur type check karna
+
+Subnet Calculator – CIDR notation se network details calculate karna
+
+Is project ka main goal hai network students aur engineers ko ek single platform provide karna jisme basic aur important networking utilities available ho.
+
+⚙️ Features and Working
+🔎 1. DNS Lookup
+
+Input: Domain name (e.g., google.com)
+
+Process: Google DNS API (https://dns.google/resolve) ko call karke domain ke records fetch karta hai.
+
+Output:
+
+IP addresses (A records)
+
+CNAME or other DNS records
+
+Example:
+
+Input: google.com
+
+Output: 142.250.192.142
+
+👉 Use: Domain ka real IP find karna.
+
+↩️ 2. Reverse DNS Lookup
+
+Input: IP address (e.g., 8.8.8.8)
+
+Process: IP ko reverse karke .in-addr.arpa domain form me convert karta hai aur PTR record check karta hai.
+
+Output: Hostname/Domain associated with the IP
+
+Example:
+
+Input: 8.8.8.8
+
+Output: dns.google
+
+👉 Use: Server/IP kis domain se linked hai, uska verification.
+
+💻 3. IP Analyzer
+
+Input: IP address (e.g., 192.168.1.1)
+
+Process:
+
+IP ke first octet ke basis par class identify karta hai (A, B, C, D, E).
+
+Private, Public ya APIPA (169.254.x.x) check karta hai.
+
+Output:
+
+Class of IP (A/B/C/D/E)
+
+Type (Private/Public/APIPA)
+
+Example:
+
+Input: 192.168.1.1
+
+Output: Class: C | Type: Private
+
+👉 Use: IP ka classification aur type quickly samajhne ke liye.
+
+📐 4. Subnet Calculator
+
+Input: IP address with CIDR (e.g., 192.168.1.10/24)
+
+Process:
+
+Subnet mask calculate karta hai
+
+Network address aur broadcast address find karta hai
+
+Host range aur total available hosts count karta hai
+
+Output:
+
+Network Address
+
+Broadcast Address
+
+Host Range
+
+Total Hosts
+
+Example:
+
+Input: 192.168.1.10/24
+
+Output: Network = 192.168.1.0, Broadcast = 192.168.1.255, Range = 192.168.1.1 – 192.168.1.254, Hosts = 254
+
+👉 Use: Network planning aur IP allocation ke liye.
+
+🛠️ Tech Stack
+
+Frontend: React.js
+
+Styling: CSS (glassmorphism UI + gradient background)
+
+API: Google DNS-over-HTTPS API (for DNS & Reverse DNS)
+
+Logic: Pure JavaScript (for IP Analyzer & Subnet Calculator)
+
+🎯 Applications in Real Life
+
+Network Engineers – quick troubleshooting for domains and IPs
+
+Students – networking concepts samajhne ke liye
+
+IT Companies – domain & server mapping check karne ke liye
+
+Security Teams – suspicious IP/domain verification ke liye
+
+✅ Advantages
+
+All-in-one tool (4 major network utilities in a single place)
+
+Simple & user-friendly interface
+
+No external software needed (browser-based)
+
+Real-time results using DNS API
+
+🚀 Future Scope
+
+Add Traceroute feature
+
+Add Port Scanner
+
+Add Whois Lookup
+
+Add Ping Test for server availability
+
+📌 Conclusion
+
+Ye project ek complete networking utility web app hai jo students aur professionals dono ke liye useful hai.
+Isme DNS lookup, Reverse lookup, IP analysis aur Subnet calculation sab included hai, jo ek practical mini-project ke liye perfect hai.
+
+
+
+
+
+
+1. Explain your project in 1–2 minutes.
+
+👉 Answer:
+“My project is a Networking Toolkit built in React which includes four main features – DNS Lookup, Reverse DNS Lookup, IP Analyzer, and Subnet Calculator.
+
+In DNS Lookup, users can enter a domain name and get its resolved IP.
+
+In Reverse DNS Lookup, users enter an IP and get its mapped domain.
+
+The IP Analyzer checks whether an IP is valid, its class (A–E), and whether it’s public or private.
+
+The Subnet Calculator takes an IP with CIDR and shows network ID, broadcast ID, host range, etc.
+I built this using React functional components, useState hook, event handling, conditional rendering, and API integration. The UI is styled with custom CSS for a clean and professional look.”
+
+2. Which React concepts did you use? Why?
+
+👉 Answer:
+“I used:
+
+Functional Components → because they are lightweight, easy to write, and support hooks.
+
+useState Hook → to manage inputs, results, and errors dynamically.
+
+Event Handling → for input changes and button clicks.
+
+Conditional Rendering → to show success, error, or loading messages.
+
+Fetch API → for real-time DNS and Reverse DNS lookups.
+
+CSS styling → for UI consistency.
+
+I chose these because they make the app simple, modular, and easy to extend.”
+
+3. How did you manage state in your project?
+
+👉 Answer:
+“I managed state using useState. For example, in DNS Lookup, the input domain is stored in a state variable, then on button click, the API result updates another state variable. This makes React automatically re-render the component with updated data.
+I kept each feature’s state independent, so they don’t interfere with each other.”
+
+4. What is the difference between props and state?
+
+👉 Answer:
+
+Props → data passed from parent to child component, read-only.
+
+State → managed inside the component itself, and it can change over time.
+In my project, I mostly used state because each tool has its own input/output. Props would be useful if I wanted to reuse components with different inputs.
+
+5. How do you handle API errors in your project?
+
+👉 Answer:
+“I used a try–catch block with fetch. If API fails, the error is stored in state and displayed to the user in red using conditional rendering. This way the app doesn’t crash, and the user sees a clear message instead.”
+
+6. What if API response is delayed — how will you handle it?
+
+👉 Answer:
+“I added a loading state using useState. When the request starts, I set loading = true, and when the response comes, I set it to false. While loading, I show a ‘Fetching data…’ message to the user. This improves UX.”
+
+7. Why did you use useState and not useReducer?
+
+👉 Answer:
+“My project mostly has small, independent states like domain, result, error. For such cases, useState is simpler and faster. If the app had complex state transitions, like multiple actions and nested updates, then useReducer would be a better choice.”
+
+8. How does React rendering cycle work when state changes?
+
+👉 Answer:
+“When I update a state with setState, React schedules a re-render of that component. Then React’s virtual DOM compares the new UI with the previous one using the diffing algorithm, and only updates the changed parts in the real DOM. This makes it efficient.”
+
+9. Can you reuse your DNS lookup component in another project? How?
+
+👉 Answer:
+“Yes. The DNS Lookup is a standalone component with input, button, and output. I can export it and import it in another project. Since it doesn’t depend on global variables, it’s fully reusable. I can even enhance it by passing the API endpoint as a prop to make it more flexible.”
+
+10. How would you optimize this project further?
+
+👉 Answer:
+
+Add debouncing in inputs so API doesn’t call on every keystroke.
+
+Use a custom hook for fetching APIs, so code repetition reduces.
+
+Add error boundaries to handle unexpected crashes.
+
+Use React Context if I want to share state (like loading or theme) across multiple tools.
